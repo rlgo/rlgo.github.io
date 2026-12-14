@@ -4,6 +4,21 @@ layout: layouts/base.njk
 {# Only include the syntax highlighter CSS on blog posts #}
 {%- css %}{% include "node_modules/prismjs/themes/prism-okaidia.css" %}{% endcss %}
 {%- css %}{% include "public/css/prism-diff.css" %}{%- endcss %}
+{%- css %}
+:root, .artalk {
+	--at-color-main: #082840 !important;
+	--at-color-deep: #333333 !important;
+}
+@media (prefers-color-scheme: dark) {
+	:root, .artalk {
+		--at-color-main: #e5e5e5 !important;
+		--at-color-deep: #ffffff !important;
+	}
+	.artalk .atk-send-btn {
+		color: #171717 !important;
+	}
+}
+{%- endcss %}
 <h1>{{ title }}</h1>
 
 <ul class="post-metadata">
@@ -17,22 +32,6 @@ layout: layouts/base.njk
 {{ content | safe }}
 
 <link href="https://comments.rlgo.cc/dist/Artalk.css" rel="stylesheet">
-<style>
-	.artalk {
-		--at-color-main: #171717;
-		--at-color-deep: #333333;
-	}
-
-	@media (prefers-color-scheme: dark) {
-		.artalk {
-			--at-color-main: #e5e5e5;
-			--at-color-deep: #ffffff;
-		}
-		.artalk .atk-send-btn {
-			color: #171717 !important;
-		}
-	}
-</style>
 <div id="Comments" style="margin-top: 2.5rem;"></div>
 <script src="https://comments.rlgo.cc/dist/Artalk.js"></script>
 <script>
