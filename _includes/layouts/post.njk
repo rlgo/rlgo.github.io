@@ -16,6 +16,19 @@ layout: layouts/base.njk
 
 {{ content | safe }}
 
+<link href="https://comments.rlgo.cc/dist/Artalk.css" rel="stylesheet">
+<div id="Comments" style="margin-top: 2.5rem;"></div>
+<script src="https://comments.rlgo.cc/dist/Artalk.js"></script>
+<script>
+	Artalk.init({
+		el: '#Comments',
+		pageKey: '{{ page.url }}',
+		pageTitle: '{{ title | escape }}',
+		server: 'https://comments.rlgo.cc',
+		site: 'Rlgo',
+	});
+</script>
+
 {%- if collections.posts %}
 {%- set previousPost = collections.posts | getPreviousCollectionItem %}
 {%- set nextPost = collections.posts | getNextCollectionItem %}
