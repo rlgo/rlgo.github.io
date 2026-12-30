@@ -1,0 +1,35 @@
+{
+    "lang": "en",
+    "siteTitle": "Rlgo",
+    "siteDescription": "Programs are meant to be read by humans and only incidentally for computers to execute.",
+    "author": "Rlgo",
+    "faviconUrl": "/favicon.png",
+    "blogTitle": "Blog Posts",
+    "blogAuthor": "Rlgo",
+    "blogSlug": "",
+    "customLinks": [
+        {
+            "url": "/feed.xml",
+            "text": "Atom feed"
+        },
+        {
+            "url": "https://github.com/rlgo",
+            "text": "GitHub"
+        }
+    ],
+    "productionUrl": "https://rlgo.github.io",
+    "editThisPageRootUrl": "https://github.com/rlgo/rlgo.github.io/blob/master",
+    "hljsLanguages": [
+        "xml",
+        "javascript",
+        "json",
+        "yaml",
+        "liquid",
+        "markdown",
+        "css",
+        "bash",
+        "java",
+        "typescript",
+        "nginx"
+    ]
+}

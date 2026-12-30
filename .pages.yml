@@ -14,10 +14,16 @@ content:
       - name: tags
         type: string
         list: true
+        default:
+          - post
       - name: layout
         type: string
-      - name: draft
-        type: boolean
+        default: libdoc_page.liquid
+        hidden: true
+      - name: permalink
+        type: string
+        default: "blog/{{ page.fileSlug }}/index.html"
+        hidden: true
       - name: body
         type: rich-text
 
@@ -26,15 +32,18 @@ content:
     type: file
     path: content/about/index.md
     fields:
+      - name: title
+        type: string
+      - name: description
+        type: string
       - name: layout
         type: string
-      - name: eleventyNavigation
-        type: object
-        fields:
-          - name: key
-            type: string
-          - name: order
-            type: number
+        default: libdoc_page.liquid
+        hidden: true
+      - name: permalink
+        type: string
+        default: about/index.html
+        hidden: true
       - name: body
         type: rich-text
 
@@ -43,11 +52,17 @@ content:
     type: file
     path: content/404.md
     fields:
+      - name: title
+        type: string
+      - name: description
+        type: string
       - name: layout
         type: string
+        default: libdoc_page.liquid
+        hidden: true
       - name: permalink
         type: string
-      - name: eleventyExcludeFromCollections
-        type: boolean
+        default: 404.html
+        hidden: true
       - name: body
         type: rich-text
