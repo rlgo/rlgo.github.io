@@ -8,28 +8,48 @@
 	.artalk .atk-header input[name="link"] {
 		display: none !important;
 	}
-	@media (prefers-color-scheme: dark) {
-		:root, .artalk {
-			--at-color-main: #e5e5e5 !important;
-			--at-color-deep: #ffffff !important;
-		}
-		.artalk .atk-send-btn {
-			color: #171717 !important;
-		}
+	:root.comments-dark, :root.comments-dark .artalk, :root.comments-dark .atk-layer-wrap {
+		--at-color-main: #e5e5e5 !important;
+		--at-color-deep: #ffffff !important;
+	}
+	:root.comments-dark .artalk .atk-send-btn {
+		color: #171717 !important;
 	}
 </style>
 <link href="https://comments.rlgo.cc/dist/Artalk.css" rel="stylesheet">
 <div id="Comments" style="margin-top: 2.5rem;"></div>
 <script src="https://comments.rlgo.cc/dist/Artalk.js"></script>
 <script>
-	Artalk.init({
+	const libdocDarkLink = document.querySelector('#libdoc_dark_mode_css');
+	const isLibdocDark = function() {
+		if (!libdocDarkLink) return window.matchMedia('(prefers-color-scheme: dark)').matches;
+		const href = libdocDarkLink.getAttribute('href');
+		if (!href) return false;
+		const media = libdocDarkLink.getAttribute('media');
+		return !media || window.matchMedia(media).matches;
+	};
+	const syncCommentsTheme = function() {
+		const dark = isLibdocDark();
+		document.documentElement.classList.toggle('comments-dark', dark);
+		if (artalk && typeof artalk.setDarkMode === 'function') artalk.setDarkMode(dark);
+	};
+	const artalk = Artalk.init({
 		el: '#Comments',
 		pageKey: '{{ page.url }}',
 		pageTitle: '{{ title | default: pageTitle | escape }}',
 		server: 'https://comments.rlgo.cc',
 		site: 'Rlgo',
-		darkMode: 'auto',
+		darkMode: isLibdocDark(),
 	});
+	syncCommentsTheme();
+	if (libdocDarkLink) {
+		new MutationObserver(syncCommentsTheme).observe(libdocDarkLink, {
+			attributes: true,
+			attributeFilter: ['href', 'media'],
+		});
+	}
+	const darkMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+	if (darkMediaQuery.addEventListener) darkMediaQuery.addEventListener('change', syncCommentsTheme);
 </script>
 </section>
 {%- endif -%}
