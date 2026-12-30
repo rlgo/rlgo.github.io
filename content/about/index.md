@@ -10,4 +10,4 @@ eleventyNavigation:
 
 > *Programs must be written for people to read, and only incidentally for machines to execute.* <small>– 1985</small>
 
-> *Programs are written by LLMs, read by LLMs, executed by machines.* <small>– 2027</small>
+> *Programs are written by LLMs, read by LLMs, for machines to execute.* <small>– 2027</small>
