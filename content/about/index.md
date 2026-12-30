@@ -1,6 +1,5 @@
 ---
 title: Rlgo
-description: Programs are meant to be read by humans and only incidentally for computers to execute.
 layout: libdoc_page.liquid
 permalink: about/index.html
 date: false
@@ -8,3 +7,7 @@ eleventyNavigation:
     key: About
     order: 3
 ---
+
+> *Programs must be written for people to read, and only incidentally for machines to execute.* <small>– 1985</small>
+
+> *Programs are written by LLMs, read by LLMs, executed by machines.* <small>– 2027</small>
