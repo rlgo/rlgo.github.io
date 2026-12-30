@@ -21,12 +21,27 @@
 <script src="https://comments.rlgo.cc/dist/Artalk.js"></script>
 <script>
 	const libdocDarkLink = document.querySelector('#libdoc_dark_mode_css');
+	const getLibdocColorScheme = function() {
+		try {
+			const prefs = JSON.parse(localStorage.getItem('eleventyLibdoc') || '{}');
+			if (prefs && (prefs.colorScheme === 'dark' || prefs.colorScheme === 'light')) {
+				return prefs.colorScheme;
+			}
+		} catch (e) {}
+		return 'auto';
+	};
 	const isLibdocDark = function() {
-		if (!libdocDarkLink) return window.matchMedia('(prefers-color-scheme: dark)').matches;
-		const href = libdocDarkLink.getAttribute('href');
-		if (!href) return false;
-		const media = libdocDarkLink.getAttribute('media');
-		return !media || window.matchMedia(media).matches;
+		const scheme = getLibdocColorScheme();
+		if (scheme === 'dark') return true;
+		if (scheme === 'light') return false;
+		if (libdocDarkLink) {
+			const href = libdocDarkLink.getAttribute('href');
+			if (!href) return false;
+			const media = libdocDarkLink.getAttribute('media');
+			if (!media) return true;
+			return window.matchMedia(media).matches;
+		}
+		return window.matchMedia('(prefers-color-scheme: dark)').matches;
 	};
 	const syncCommentsTheme = function() {
 		const dark = isLibdocDark();
@@ -41,7 +56,9 @@
 		site: 'Rlgo',
 		darkMode: isLibdocDark(),
 	});
+	if (artalk && typeof artalk.on === 'function') artalk.on('mounted', syncCommentsTheme);
 	syncCommentsTheme();
+	window.addEventListener('load', syncCommentsTheme);
 	if (libdocDarkLink) {
 		new MutationObserver(syncCommentsTheme).observe(libdocDarkLink, {
 			attributes: true,
